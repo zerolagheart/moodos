@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-space-600/40;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  :root {
+    /* Accent theme — overridden at runtime by useApplyAccentTheme based on
+       systemStore.accentColor. Scoped deliberately to the ambient/global
+       chrome (mouse glow, grid lines, boot UI) rather than a full re-skin
+       of every component's hardcoded cyan-* Tailwind classes — see the
+       comment in hooks/useApplyAccentTheme.ts for why. */
+    --accent-rgb: 56, 189, 248; /* cyan-400 */
+  }
+
+  body {
+    @apply bg-space-950 text-slate-100 font-body antialiased overflow-x-hidden;
+    /* Subtle vignette so the aurora/particles never feel flat */
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(56, 189, 248, 0.08), transparent),
+      #04060c;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-cyan-400/30 text-white;
+  }
+
+  /* Slim, glowing scrollbar to match the HUD aesthetic */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--accent-rgb), 0.4);
+    @apply rounded-full;
+  }
+
+  /* Respect reduced motion preferences everywhere */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Base glass panel treatment shared by GlassCard and one-off surfaces */
+  .glass-panel {
+    @apply relative bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-glass;
+  }
+
+  .glass-panel::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] pointer-events-none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 40%);
+  }
+
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-space-950;
+  }
+}
