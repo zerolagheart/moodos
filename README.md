@@ -57,14 +57,6 @@ An on-device assistant capable of:
 
 ---
 
-### 🎙 Voice Mode
-
-- Speech Recognition
-- Speech Synthesis
-- Hands-free interaction
-
----
-
 ### 🎨 Modern UI
 
 - Glassmorphism
